@@ -1,0 +1,102 @@
+@import "tailwindcss";
+@import "leaflet/dist/leaflet.css";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --bg-primary: #f4fbf7;
+  --bg-surface: #ffffff;
+  --bg-elevated: rgba(255, 255, 255, 0.9);
+  --text-primary: #062319;
+  --text-muted: #4b6b5e;
+  --border-subtle: rgba(6, 55, 39, 0.12);
+  --emerald-accent: #059669;
+  --forest-deep: #062319;
+}
+
+.dark {
+  --bg-primary: #041610;
+  --bg-surface: #072219;
+  --bg-elevated: rgba(7, 34, 25, 0.88);
+  --text-primary: #f1faf5;
+  --text-muted: #93b8a8;
+  --border-subtle: rgba(52, 211, 153, 0.16);
+  --emerald-accent: #10b981;
+  --forest-deep: #03110c;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+}
+
+.font-mono-tech {
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+/* Leaflet özelleştirmeleri */
+.leaflet-container {
+  background: #041610;
+  font-family: 'Inter', system-ui, sans-serif;
+}
+
+.osm-dark-tiles .leaflet-tile-pane {
+  filter: invert(1) hue-rotate(155deg) brightness(0.86) contrast(0.96) saturate(0.75);
+}
+
+.leaflet-tooltip.iklim-tooltip {
+  background: rgba(5, 29, 21, 0.94);
+  border: 1px solid rgba(52, 211, 153, 0.32);
+  color: #f1faf5;
+  border-radius: 12px;
+  padding: 8px 12px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+  backdrop-filter: blur(8px);
+}
+
+.leaflet-tooltip.iklim-tooltip::before {
+  display: none;
+}
+
+/* Zarif kaydırma çubuğu */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(16, 185, 129, 0.3);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(16, 185, 129, 0.55);
+}
+
+@keyframes pulse-ring {
+  0% {
+    transform: scale(0.9);
+    opacity: 0.9;
+  }
+  70% {
+    transform: scale(2.1);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(2.1);
+    opacity: 0;
+  }
+}
+
+.user-location-pulse {
+  animation: pulse-ring 2.2s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
+}
